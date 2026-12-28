@@ -58,6 +58,7 @@ if [ -z "$debian_chroot" ] && [ -r /etc/debian_chroot ]; then
 fi
 
 # Bash Completion on Mac OSX
+eval "$(/opt/homebrew/bin/brew shellenv)"
 if command_exists brew ; then
   if [ -f `brew --prefix`/etc/bash_completion ]; then
       . `brew --prefix`/etc/bash_completion
@@ -94,13 +95,15 @@ PS1="$GREEN\u@\h \w$YELLOW \$(parse_git_branch)$GREEN $RESETCOLOR"
 PATH=$PATH:$HOME/.rvm/bin # Add RVM to PATH for scripting
 
 # asdf Helpers
-. $HOME/.asdf/asdf.sh
-. $HOME/.asdf/completions/asdf.bash
+if command_exists asdf ; then
+  export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+  . <(asdf completion bash)
+fi
 
 # give RVM a chance to load after tmux split
 cd ..; cd -
 
-export JAVA_HOME=/usr/lib/jvm/java-7-oracle/
+#export JAVA_HOME=/usr/lib/jvm/java-7-oracle/
 export EDITOR=vim
 export BUNDLE_EDITOR=vim
 
