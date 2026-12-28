@@ -63,6 +63,8 @@ syntax on
 filetype plugin indent on
 set nocp
 set t_Co=256
+" Use the 256-color palette so the background and base colors come from the terminal
+set notermguicolors
 color tango2
 
 " Set leader as ;, loses some functionality for next f or t commands

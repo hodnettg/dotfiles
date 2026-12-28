@@ -19,6 +19,11 @@ if exists("syntax-on")
 syntax reset
 endif
 
+" Neovim 0.10 changed its default colors; load the classic Vim ones as the base
+if has("nvim-0.10")
+  runtime colors/vim.lua
+endif
+
 let colors_name = "tango2"
 
 " =============================================================================
