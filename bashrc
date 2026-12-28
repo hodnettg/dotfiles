@@ -65,6 +65,10 @@ if command_exists brew ; then
   fi
 fi
 
+# Git completion (Apple's Git)
+git_completion=/Library/Developer/CommandLineTools/usr/share/git-core/git-completion.bash
+[ -r "$git_completion" ] && . "$git_completion"
+
 # Alias definitions.
 # You may want to put all your additions into a separate file like
 # ~/.bash_aliases, instead of adding them here directly.
